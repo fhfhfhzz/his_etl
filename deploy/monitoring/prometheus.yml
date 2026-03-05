@@ -1,0 +1,68 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'medical-etl-prod'
+    environment: 'production'
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+# Load rules once and periodically evaluate them
+rule_files:
+  - "alerts/*.yml"
+
+# Scrape configurations
+scrape_configs:
+  # Medical ETL Application
+  - job_name: 'medical-etl'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets:
+          - 'app-node-1:8080'
+          - 'app-node-2:8080'
+          - 'app-node-3:8080'
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        
+  # PostgreSQL
+  - job_name: 'postgresql'
+    static_configs:
+      - targets:
+          - 'postgres-exporter:9187'
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        
+  # Redis
+  - job_name: 'redis'
+    static_configs:
+      - targets:
+          - 'redis-exporter:9121'
+          
+  # Kafka
+  - job_name: 'kafka'
+    static_configs:
+      - targets:
+          - 'kafka-exporter:9308'
+          
+  # Neo4j
+  - job_name: 'neo4j'
+    static_configs:
+      - targets:
+          - 'neo4j:2004'
+          
+  # Node Exporter (System metrics)
+  - job_name: 'node'
+    static_configs:
+      - targets:
+          - 'app-node-1:9100'
+          - 'app-node-2:9100'
+          - 'app-node-3:9100'
+          - 'db-node-1:9100'
+          - 'db-node-2:9100'

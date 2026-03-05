@@ -1,0 +1,113 @@
+spring:
+  application:
+    name: aircraft-marketing-center
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aircraft_marketing
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+      database: 0
+    
+    neo4j:
+      uri: bolt://localhost:7687
+      authentication:
+        username: neo4j
+        password: ${NEO4J_PASSWORD:neo4j123}
+    
+    elasticsearch:
+      repositories:
+        enabled: true
+  
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: aircraft-marketing-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+# AI Agent Configuration
+langchain4j:
+  openai:
+    api-key: ${OPENAI_API_KEY}
+    model-name: gpt-4
+    temperature: 0.7
+    max-tokens: 2000
+  
+  embeddings:
+    model-name: text-embedding-ada-002
+    dimension: 1536
+
+# DASS Platform Configuration
+dass:
+  etl:
+    batch-size: 1000
+    parallel-workers: 4
+  cdc:
+    enabled: true
+    checkpoint-interval: 60000
+  vector:
+    chunk-size: 512
+    chunk-overlap: 50
+
+# MASS Platform Configuration
+mass:
+  agents:
+    customer-analyst:
+      enabled: true
+      model-path: /models/customer_scoring_xgboost.model
+    valuation-analyst:
+      enabled: true
+      arima-order: [2, 1, 2]
+    market-analyst:
+      enabled: true
+      rag-top-k: 5
+  orchestrator:
+    max-retry: 3
+    timeout-seconds: 300
+
+# Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    com.aircraft.marketing: DEBUG
+    org.springframework: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

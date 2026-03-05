@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "Aircraft Marketing Center API",
+    "description": "Complete API test collection for Aircraft Marketing Center",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/marketing/health",
+          "host": ["{{base_url}}"],
+          "path": ["marketing", "health"]
+        },
+        "description": "Check if the service is running"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains success message\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"running\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Case 1: Standard Boeing 737-800 Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"aircraftId\": \"AC001\",\n  \"aircraftModel\": \"Boeing 737-800\",\n  \"manufactureYear\": 2015,\n  \"flightHours\": 25000,\n  \"targetRegion\": \"Asia-Pacific\",\n  \"businessGoal\": \"Find the best buyer for this aircraft with optimal pricing strategy\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/marketing/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["marketing", "analyze"]
+        },
+        "description": "Analyze marketing strategy for a 2015 Boeing 737-800"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response has required fields\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('aircraftId');",
+              "    pm.expect(jsonData).to.have.property('recommendedCustomer');",
+              "    pm.expect(jsonData).to.have.property('valuationRange');",
+              "    pm.expect(jsonData).to.have.property('marketTrend');",
+              "    pm.expect(jsonData).to.have.property('strategyRecommendation');",
+              "    pm.expect(jsonData).to.have.property('confidenceScore');",
+              "});",
+              "",
+              "pm.test(\"Recommended customer has valid score\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.recommendedCustomer.potentialScore).to.be.above(0);",
+              "    pm.expect(jsonData.recommendedCustomer.potentialScore).to.be.below(101);",
+              "});",
+              "",
+              "pm.test(\"Valuation range is valid\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.valuationRange.minValue).to.be.above(0);",
+              "    pm.expect(jsonData.valuationRange.maxValue).to.be.above(jsonData.valuationRange.minValue);",
+              "});",
+              "",
+              "pm.test(\"Confidence score is between 0 and 1\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.confidenceScore).to.be.at.least(0);",
+              "    pm.expect(jsonData.confidenceScore).to.be.at.most(1);",
+              "});",
+              "",
+              "pm.test(\"Response time is acceptable\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(10000);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Case 2: Premium Airbus A350 Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"aircraftId\": \"AC002\",\n  \"aircraftModel\": \"Airbus A350-900\",\n  \"manufactureYear\": 2020,\n  \"flightHours\": 8000,\n  \"targetRegion\": \"Europe\",\n  \"businessGoal\": \"Identify premium buyers for this nearly-new wide-body aircraft\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/marketing/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["marketing", "analyze"]
+        },
+        "description": "Analyze marketing strategy for a premium 2020 Airbus A350"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Premium aircraft has higher valuation\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.valuationRange.minValue).to.be.above(100);",
+              "});",
+              "",
+              "pm.test(\"Confidence score is high for new aircraft\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.confidenceScore).to.be.above(0.8);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Case 3: Old Aircraft Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"aircraftId\": \"AC003\",\n  \"aircraftModel\": \"Boeing 737-700\",\n  \"manufactureYear\": 2005,\n  \"flightHours\": 65000,\n  \"targetRegion\": \"Latin America\",\n  \"businessGoal\": \"Find value-oriented buyers or consider part-out options\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/marketing/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["marketing", "analyze"]
+        },
+        "description": "Analyze marketing strategy for an old aircraft with high flight hours"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Old aircraft has lower valuation\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.valuationRange.maxValue).to.be.below(20);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Case 4: Missing Required Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"aircraftId\": \"AC004\",\n  \"aircraftModel\": \"Boeing 777-300ER\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/marketing/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["marketing", "analyze"]
+        },
+        "description": "Test error handling for missing required fields"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Error message is present\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('message');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Case 5: Invalid Data Types",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"aircraftId\": \"AC005\",\n  \"aircraftModel\": \"Boeing 787-9\",\n  \"manufactureYear\": \"twenty-twenty\",\n  \"flightHours\": \"many\",\n  \"targetRegion\": \"Asia-Pacific\",\n  \"businessGoal\": \"Find buyer\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/marketing/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["marketing", "analyze"]
+        },
+        "description": "Test error handling for invalid data types"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+# Tenant Configuration for Hospital 001 (三甲医院)
+# This configuration overrides environment and global configurations
+
+medical:
+  etl:
+    # Extract configuration
+    extract:
+      cdc:
+        # 该医院有多个业务数据库
+        database-list: his_db,lis_db,pacs_db
+        # 需要采集更多的表
+        table-list: patient,diagnosis,treatment,prescription,lab_result,imaging,surgery
+        parallel-threads: 12 # 该医院数据量大，使用更多线程
+      
+    # Transform configuration
+    transform:
+      deidentification:
+        # 该医院要求更严格的脱敏
+        level: strict
+        # 使用医院专属的脱敏盐值
+        salt: ${HOSPITAL_001_DEIDENTIFICATION_SALT}
+      chunking:
+        # 该医院的文档较长，使用更大的分块大小
+        max-chunk-size: 1024
+        overlap-size: 100
+      
+    # Load configuration
+    load:
+      # 该医院数据库性能较好，使用更大的批处理大小
+      batch-size: 2000
+      parallel-writers: 8
+      neo4j:
+        # 使用医院专属的Neo4j实例
+        uri: bolt://hospital-001-neo4j:7687
+        username: hospital_001_user
+        password: ${HOSPITAL_001_NEO4J_PASSWORD}
+
+# AI Agent Configuration
+medical:
+  ai:
+    agent:
+      llm:
+        # 该医院使用本地部署的LLM
+        provider: local
+        model: hospital-001-medical-llm
+        api-key: ${HOSPITAL_001_LLM_API_KEY}
+        # 该医院要求更保守的生成策略
+        temperature: 0.1
+      tools:
+        # 该医院网络较慢，增加超时时间
+        timeout-seconds: 60
+
+# 该医院的专属业务配置
+hospital:
+  info:
+    id: hospital_001
+    name: "某某三甲医院"
+    level: "三级甲等"
+    region: "成都市"
+  features:
+    # 该医院启用了高级功能
+    advanced-diagnosis: true
+    surgical-planning: true
+    drug-interaction-check: true

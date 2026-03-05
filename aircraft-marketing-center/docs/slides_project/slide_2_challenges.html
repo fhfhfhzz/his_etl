@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #F0F2F5;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            overflow: hidden;
+        }
+        .left-col {
+            width: 480px;
+            display: flex;
+            flex-direction: column;
+            padding-top: 60px; /* keep title top padding */
+            padding-left: 60px;
+        }
+        .right-col {
+            flex: 1;
+            padding-top: 80px; /* reduced to lift content and save vertical space */
+            padding-left: 40px;
+            padding-right: 60px;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #FF4500;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            color: #003366;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        .image-box {
+            width: 400px;
+            height: 220px; /* reduced from 300 to save height */
+            margin-top: auto;
+            padding-bottom: 40px; /* reduced padding to compact layout */
+        }
+        .image-box img {
+            width: 400px;
+            height: 220px;
+            object-fit: cover;
+            filter: grayscale(10%) contrast(105%);
+        }
+        .pain-point {
+            margin-bottom: 24px; /* reduced gap between items */
+            display: flex;
+            align-items: flex-start;
+        }
+        .number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            color: #FF4500;
+            opacity: 0.2;
+            margin-right: 20px;
+            line-height: 1;
+            width: 60px;
+        }
+        .content-text {
+            flex: 1;
+        }
+        .content-text h3 {
+            font-size: 22px;
+            color: #003366;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .content-text p {
+            font-size: 16px;
+            color: #333333;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-col">
+            <div class="accent-line"></div>
+            <h2>传统飞机营销<br>面临的决策挑战</h2>
+            <div class="image-box">
+                <img src="/home/ubuntu/his_etl_project/aircraft-marketing-center/docs/assets/SPUB2Zeo2cxn.jpg" alt="Aviation Consulting">
+            </div>
+        </div>
+        <div class="right-col">
+            <div class="pain-point">
+                <div class="number">01</div>
+                <div class="content-text">
+                    <h3>决策维度极多</h3>
+                    <p>涉及客户画像、资产残值、市场趋势、法律合规等多个专业领域，信息处理量巨大。</p>
+                </div>
+            </div>
+            <div class="pain-point">
+                <div class="number">02</div>
+                <div class="content-text">
+                    <h3>数据孤岛严重</h3>
+                    <p>客户数据、交易历史、市场报告分散在不同系统，难以形成统一的决策视图。</p>
+                </div>
+            </div>
+            <div class="pain-point">
+                <div class="number">03</div>
+                <div class="content-text">
+                    <h3>过度依赖人工经验</h3>
+                    <p>传统决策依赖专家经验，周期长（通常需数周），且难以应对瞬息万变的市场波动。</p>
+                </div>
+            </div>
+            <div class="pain-point">
+                <div class="number">04</div>
+                <div class="content-text">
+                    <h3>AI 幻觉风险</h3>
+                    <p>单一通用大模型在处理专业航空领域知识时，容易产生事实性错误，缺乏可靠性。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

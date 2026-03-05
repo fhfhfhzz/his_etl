@@ -1,0 +1,132 @@
+{
+  "project_info": {
+    "title": "飞机营销中心：多智能体协同架构深度解析",
+    "created": 1769010529.7969697,
+    "last_updated": 1769010816.5127954,
+    "total_slides": 10
+  },
+  "slides": [
+    {
+      "id": "slide_1_cover",
+      "state": "edited",
+      "pageNum": 1
+    },
+    {
+      "id": "slide_2_challenges",
+      "state": "edited",
+      "pageNum": 2
+    },
+    {
+      "id": "slide_3_mdt_concept",
+      "state": "edited",
+      "pageNum": 3
+    },
+    {
+      "id": "slide_4_architecture",
+      "state": "edited",
+      "pageNum": 4
+    },
+    {
+      "id": "slide_5_workflow",
+      "state": "edited",
+      "pageNum": 5
+    },
+    {
+      "id": "slide_6_react_pattern",
+      "state": "edited",
+      "pageNum": 6
+    },
+    {
+      "id": "slide_7_hybrid_tech_rag",
+      "state": "edited",
+      "pageNum": 7
+    },
+    {
+      "id": "slide_8_async_confidence",
+      "state": "edited",
+      "pageNum": 8
+    },
+    {
+      "id": "slide_9_business_value",
+      "state": "edited",
+      "pageNum": 9
+    },
+    {
+      "id": "slide_10_summary_future",
+      "state": "edited",
+      "pageNum": 10
+    }
+  ],
+  "outline": [
+    {
+      "id": "slide_1_cover",
+      "title": "飞机营销中心：多智能体协同架构深度解析",
+      "summary": "基于\"DASS+MASS\"双平台与MDT多学科会诊模式的AI决策系统封面页。",
+      "image_plan": "/home/ubuntu/upload/search_images/nwbdt5dtc14b.jpg - The slide is a cover slide for a presentation about aircraft marketing. Image 1 features an airplane wing and clouds, which is highly relevant and visually appealing for an aviation-themed cover.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_2_challenges",
+      "title": "业务挑战：飞机营销决策的复杂性与痛点",
+      "summary": "分析传统飞机营销面临的决策维度多、数据孤岛、依赖人工经验及AI幻觉风险。",
+      "image_plan": "/home/ubuntu/upload/search_images/SPUB2Zeo2cxn.jpg - The slide discusses the complexity and pain points of traditional aircraft marketing. Image 2, with the title \"Aviation Consulting\" and an airplane graphic, visually represents the business context of the problem.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_3_mdt_concept",
+      "title": "核心理念：MDT多学科会诊模式",
+      "summary": "介绍借鉴医疗MDT模式构建的\"1主+3专\"多智能体协同体系。",
+      "image_plan": "/home/ubuntu/upload/search_images/zJU2XEgSUBmU.png - The slide introduces the core concept of the Multi-Disciplinary Team (MDT) model, which is a hierarchical structure of agents (1 Chief + 3 Experts). Image 5 shows a clear hierarchical agent orchestration diagram, perfectly illustrating the \"1主+3专\" structure.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_4_architecture",
+      "title": "系统架构：五层闭环驱动的AI决策引擎",
+      "summary": "展示从用户层到数据层的五层架构体系。",
+      "image_plan": "/home/ubuntu/upload/search_images/vqRDRSdJhCxe.png - The slide details the system architecture, which is a multi-agent system. Image 4 is explicitly titled \"Multiagent system Architecture\" and shows the components, communication channels, and environment, making it the most accurate visual representation for this slide.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_5_workflow",
+      "title": "工作流详解：三阶段并行执行流程",
+      "summary": "详细解析规划、并行、综合的三阶段工作流。",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_6_react_pattern",
+      "title": "核心技术亮点 1：ReAct 模式与任务编排",
+      "summary": "探讨ReAct模式如何赋予主Agent结构化推理能力。",
+      "image_plan": "/home/ubuntu/upload/search_images/ZRML0UYgZgjS.jpg - The slide focuses on the ReAct pattern and task orchestration within the Chief Agent. Image 6 shows a diagram titled \"Building Multi AI Agent Systems\" with an \"Agent Orchestration\" component and a clear workflow, which aligns well with the concept of structured reasoning and execution.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_7_hybrid_tech_rag",
+      "title": "核心技术亮点 2：混合技术栈与RAG增强",
+      "summary": "展示融合LLM、XGBoost、ARIMA与RAG的技术优势。",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_8_async_confidence",
+      "title": "核心技术亮点 3：异步并行与置信度机制",
+      "summary": "介绍CompletableFuture并行执行与加权置信度评分。",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_9_business_value",
+      "title": "业务价值与量化成果",
+      "summary": "展示决策周期缩短、准确率提升等量化业务成果。",
+      "image_plan": "/home/ubuntu/upload/search_images/7O3EQcrAJ7yW.jpg; /home/ubuntu/upload/search_images/zVugTI8Li9Sy.png - The slide discusses business value and quantitative results, including efficiency gains and increased accuracy/conversion rates. Images 7 and 8 are both data dashboards with charts, graphs, and key metrics related to airlines, which effectively visualize the quantitative results and business impact. Both are used to maximize visual impact.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_10_summary_future",
+      "title": "总结与展望",
+      "summary": "总结核心竞争力并展望未来Agent间通信与强化学习优化方向。",
+      "image_plan": "/home/ubuntu/upload/search_images/Nwl5o3krQGVO.jpg - The slide is a summary and future outlook for the aviation marketing system. Image 3, titled \"One Pager Airline Business Plan,\" provides a professional, forward-looking context that suits the summary and vision of the future.",
+      "slide_template_key": ""
+    }
+  ]
+}

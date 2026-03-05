@@ -1,0 +1,123 @@
+# Production Environment Configuration
+# This file contains production-specific configurations that override application.yml
+
+spring:
+  # Database configuration (use environment variables for sensitive data)
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://prod-db-host:5432/medical_etl_prod}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:50}
+      minimum-idle: ${DB_POOL_MIN_IDLE:10}
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # Redis configuration
+  redis:
+    host: ${REDIS_HOST:prod-redis-host}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD}
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 10
+        min-idle: 5
+  
+  # Kafka configuration
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:prod-kafka-1:9092,prod-kafka-2:9092,prod-kafka-3:9092}
+    producer:
+      acks: all
+      retries: 3
+      batch-size: 32768
+      buffer-memory: 67108864
+    consumer:
+      group-id: medical-etl-prod
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 500
+
+# Medical ETL Configuration
+medical:
+  etl:
+    # Extract configuration
+    extract:
+      cdc:
+        database-list: ${CDC_DATABASE_LIST:his_prod_db}
+        table-list: ${CDC_TABLE_LIST:patient,diagnosis,treatment,prescription,lab_result}
+        snapshot-mode: ${CDC_SNAPSHOT_MODE:schema_only}
+        parallel-threads: ${CDC_PARALLEL_THREADS:8}
+      fhir:
+        server-url: ${FHIR_SERVER_URL:https://fhir.prod.hospital.com/fhir}
+        timeout-seconds: ${FHIR_TIMEOUT:30}
+      
+    # Transform configuration
+    transform:
+      deidentification:
+        enabled: true
+        level: ${DEIDENTIFICATION_LEVEL:standard}
+        salt: ${DEIDENTIFICATION_SALT}
+      icd10:
+        fuzzy-match-threshold: 0.85
+        cache-enabled: true
+      chunking:
+        max-chunk-size: ${CHUNKING_MAX_SIZE:512}
+        overlap-size: 50
+      embedding:
+        model: ${EMBEDDING_MODEL:text-embedding-ada-002}
+        batch-size: 100
+        dimension: 768
+      
+    # Load configuration
+    load:
+      batch-size: ${LOAD_BATCH_SIZE:1000}
+      parallel-writers: ${LOAD_PARALLEL_WRITERS:4}
+      neo4j:
+        uri: ${NEO4J_URI:bolt://prod-neo4j-host:7687}
+        username: ${NEO4J_USERNAME:neo4j}
+        password: ${NEO4J_PASSWORD}
+        max-connection-pool-size: 50
+
+# AI Agent Configuration
+medical:
+  ai:
+    agent:
+      llm:
+        provider: ${LLM_PROVIDER:openai}
+        model: ${LLM_MODEL:gpt-4}
+        api-key: ${OPENAI_API_KEY}
+        temperature: 0.3
+        max-tokens: 2000
+      tools:
+        timeout-seconds: 30
+        retry-attempts: 3
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.medical.ai: INFO
+    org.springframework: WARN
+    org.apache.kafka: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: /var/log/medical-etl/application.log
+    max-size: 100MB
+    max-history: 30
+
+# Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  endpoint:
+    health:
+      show-details: when-authorized

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #F0F2F5;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            overflow: hidden;
+        }
+        .content-panel {
+            width: 50%;
+            padding-top: 60px;
+            padding-left: 80px;
+            display: flex;
+            flex-direction: column;
+        }
+        .visual-panel {
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+        }
+        .accent-square {
+            width: 40px;
+            height: 40px;
+            background-color: #FF4500;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            color: #003366;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .description {
+            font-size: 18px;
+            color: #333333;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+        .agent-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .agent-item {
+            border-top: 2px solid #003366;
+            padding-top: 15px;
+        }
+        .agent-item h4 {
+            font-size: 18px;
+            color: #003366;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .agent-item p {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.4;
+        }
+        .visual-panel img {
+            width: 580px;
+            height: 400px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content-panel">
+            <div class="accent-square"></div>
+            <h2>核心理念：<br>MDT 多学科会诊模式</h2>
+            <p class="description">借鉴医疗 MDT 模式，构建“1 主 + 3 专”的多智能体协同体系，实现专业分工与深度协同。</p>
+            
+            <div class="agent-list">
+                <div class="agent-item">
+                    <h4>Chief Agent</h4>
+                    <p>主治医师：负责任务拆解、专家编排与最终方案综合。</p>
+                </div>
+                <div class="agent-item">
+                    <h4>Customer Agent</h4>
+                    <p>评估专家：专注客户画像与购买潜力评分（XGBoost）。</p>
+                </div>
+                <div class="agent-item">
+                    <h4>Valuation Agent</h4>
+                    <p>资产专家：专注飞机残值评估与价格预测（ARIMA）。</p>
+                </div>
+                <div class="agent-item">
+                    <h4>Market Agent</h4>
+                    <p>情报专家：专注宏观趋势与竞品分析（RAG）。</p>
+                </div>
+            </div>
+        </div>
+        <div class="visual-panel">
+            <img src="/home/ubuntu/his_etl_project/aircraft-marketing-center/docs/assets/zJU2XEgSUBmU.png" alt="Agent Orchestration Diagram">
+        </div>
+    </div>
+</body>
+</html>

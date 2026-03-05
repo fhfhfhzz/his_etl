@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #F0F2F5;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            overflow: hidden;
+        }
+        .left-content {
+            width: 55%;
+            padding-top: 60px;
+            padding-left: 80px;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-visual {
+            width: 45%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+        }
+        .accent-block {
+            width: 80px;
+            height: 8px;
+            background-color: #FF4500;
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            color: #003366;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        .feature-marker {
+            width: 4px;
+            height: 40px;
+            background-color: #FF4500;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        .feature-text h3 {
+            font-size: 20px;
+            color: #003366;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .feature-text p {
+            font-size: 16px;
+            color: #333333;
+            line-height: 1.5;
+            max-width: 500px;
+        }
+        .right-visual img {
+            width: 500px;
+            height: 350px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-content">
+            <div class="accent-block"></div>
+            <h2>核心技术亮点 1：<br>ReAct 模式与任务编排</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-marker"></div>
+                    <div class="feature-text">
+                        <h3>任务理解与动态规划</h3>
+                        <p>主 Agent 自动识别飞机型号、目标区域与业务目标，并根据任务复杂度动态选择参与的专家 Agent。</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-marker"></div>
+                    <div class="feature-text">
+                        <h3>结构化推理闭环</h3>
+                        <p>形成“观察-思考-行动-观察”的逻辑闭环，赋予主 Agent 先规划后执行的严密决策能力。</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-marker"></div>
+                    <div class="feature-text">
+                        <h3>决策过程可追溯</h3>
+                        <p>清晰记录每一步推理过程与专家调用链路，有效解决 AI 决策的“黑盒”问题，提升系统可信度。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="right-visual">
+            <img src="/home/ubuntu/his_etl_project/aircraft-marketing-center/docs/assets/ZRML0UYgZgjS.jpg" alt="Agent Orchestration Workflow">
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# Tenant Configuration for Hospital 002 (二级医院)
+# This configuration overrides environment and global configurations
+
+medical:
+  etl:
+    # Extract configuration
+    extract:
+      cdc:
+        # 该医院只有一个HIS数据库
+        database-list: his_db
+        # 采集的表较少
+        table-list: patient,diagnosis,treatment,prescription
+        parallel-threads: 4 # 该医院数据量较小，使用较少线程
+      
+    # Transform configuration
+    transform:
+      deidentification:
+        # 该医院使用标准脱敏级别
+        level: standard
+        salt: ${HOSPITAL_002_DEIDENTIFICATION_SALT}
+      chunking:
+        # 使用默认的分块大小
+        max-chunk-size: 512
+        overlap-size: 50
+      
+    # Load configuration
+    load:
+      # 该医院数据库性能一般，使用较小的批处理大小
+      batch-size: 500
+      parallel-writers: 2
+      neo4j:
+        # 使用医院专属的Neo4j实例
+        uri: bolt://hospital-002-neo4j:7687
+        username: hospital_002_user
+        password: ${HOSPITAL_002_NEO4J_PASSWORD}
+
+# AI Agent Configuration
+medical:
+  ai:
+    agent:
+      llm:
+        # 该医院使用云端API
+        provider: openai
+        model: gpt-3.5-turbo # 使用更经济的模型
+        api-key: ${HOSPITAL_002_OPENAI_API_KEY}
+        temperature: 0.3
+      tools:
+        timeout-seconds: 30
+
+# 该医院的专属业务配置
+hospital:
+  info:
+    id: hospital_002
+    name: "某某二级医院"
+    level: "二级"
+    region: "成都市郊区"
+  features:
+    # 该医院只启用了基础功能
+    advanced-diagnosis: false
+    surgical-planning: false
+    drug-interaction-check: true

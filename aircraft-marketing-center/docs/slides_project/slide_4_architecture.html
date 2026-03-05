@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #F0F2F5;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .header {
+            padding-top: 60px; /* keep title top padding */
+            padding-left: 80px;
+            margin-bottom: 20px; /* reduced from 40px to save vertical space */
+        }
+        .accent-bar {
+            width: 80px;
+            height: 4px;
+            background-color: #FF4500;
+            margin-bottom: 10px; /* slightly reduced */
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            color: #003366;
+            line-height: 1.2;
+            text-transform: uppercase;
+            margin: 0;
+        }
+        .main-content {
+            display: flex;
+            flex: 1;
+            padding-left: 80px;
+            padding-right: 80px;
+        }
+        .layers-list {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+        }
+        .layer-item {
+            margin-bottom: 12px; /* reduced from 25px */
+            display: flex;
+            align-items: flex-start;
+        }
+        .layer-tag {
+            background-color: #003366;
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            padding: 4px 8px;
+            margin-right: 15px;
+            margin-top: 4px;
+            white-space: nowrap;
+        }
+        .layer-info h3 {
+            font-size: 20px;
+            color: #003366;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .layer-info p {
+            font-size: 15px;
+            color: #333333;
+            line-height: 1.4;
+        }
+        .visual-panel {
+            width: 55%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding-top: 8px; /* reduced from 20px */
+        }
+        .visual-panel img {
+            width: 600px;
+            height: 450px;
+            object-fit: contain;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="accent-bar"></div>
+            <h2>系统架构：五层闭环驱动的 AI 决策引擎</h2>
+        </div>
+        <div class="main-content">
+            <div class="layers-list">
+                <div class="layer-item">
+                    <div class="layer-tag">L1</div>
+                    <div class="layer-info">
+                        <h3>用户层 (User Layer)</h3>
+                        <p>营销决策请求入口，支持自然语言交互与结构化参数输入。</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-tag">L2</div>
+                    <div class="layer-info">
+                        <h3>编排层 (Orchestration Layer)</h3>
+                        <p>Chief Agent 基于 ReAct 模式进行任务规划、编排与结果综合。</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-tag">L3</div>
+                    <div class="layer-info">
+                        <h3>专家层 (Expert Layer)</h3>
+                        <p>独立运行的专业领域 Agent（客户、估值、情报），各司其职。</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-tag">L4</div>
+                    <div class="layer-info">
+                        <h3>模型层 (Model Layer)</h3>
+                        <p>混合技术栈：LLM + XGBoost + ARIMA + RAG 增强生成。</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-tag">L5</div>
+                    <div class="layer-info">
+                        <h3>数据层 (Data Assets)</h3>
+                        <p>客户库、交易库、向量知识库（pgvector）提供底层支撑。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="visual-panel">
+                <img src="/home/ubuntu/his_etl_project/aircraft-marketing-center/docs/assets/vqRDRSdJhCxe.png" alt="Multiagent System Architecture">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

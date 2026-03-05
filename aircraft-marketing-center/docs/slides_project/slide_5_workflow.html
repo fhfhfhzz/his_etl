@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #F0F2F5;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .header-section {
+            padding-top: 60px; /* must keep */
+            padding-left: 80px;
+            margin-bottom: 20px; /* reduced from 60 */
+        }
+        .accent-bar {
+            width: 80px;
+            height: 6px;
+            background-color: #FF4500;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            color: #003366;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px; /* reduced gap */
+            padding-left: 80px;
+            padding-right: 80px;
+            flex: 1;
+        }
+        .workflow-stage {
+            display: flex;
+            flex-direction: column;
+        }
+        .stage-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 64px;
+            color: #003366;
+            opacity: 0.1;
+            margin-bottom: -30px;
+            line-height: 1;
+        }
+        .stage-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: #003366;
+            border-bottom: 3px solid #FF4500;
+            padding-bottom: 10px;
+            margin-bottom: 12px; /* reduced from 25 */
+            text-transform: uppercase;
+        }
+        .stage-content {
+            font-size: 16px;
+            color: #333333;
+            line-height: 1.6;
+        }
+        .stage-content ul {
+            list-style: none;
+            padding-top: 4px; /* reduced from 10 */
+        }
+        .stage-content li {
+            margin-bottom: 8px; /* reduced from 15 */
+            position: relative;
+            padding-left: 20px;
+        }
+        .stage-content li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 2px;
+            background-color: #FF4500;
+        }
+        .efficiency-tag {
+            margin-top: auto;
+            padding-top: 16px; /* reduced */
+            padding-bottom: 16px; /* reduced */
+            display: flex;
+            align-items: center;
+        }
+        .tag-box {
+            background-color: #003366;
+            color: #FFFFFF;
+            padding: 12px 24px; /* slightly reduced */
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .tag-desc {
+            margin-left: 20px;
+            font-size: 18px;
+            color: #333333;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header-section">
+            <div class="accent-bar"></div>
+            <h2>工作流详解：<br>三阶段并行执行流程</h2>
+        </div>
+        
+        <div class="workflow-grid">
+            <div class="workflow-stage">
+                <div class="stage-number">01</div>
+                <div class="stage-title">任务规划 (Reason)</div>
+                <div class="stage-content">
+                    <ul>
+                        <li><strong>需求解析</strong>：主Agent理解高层业务目标，识别核心决策因子。</li>
+                        <li><strong>动态编排</strong>：根据任务复杂度，自动生成结构化执行计划。</li>
+                        <li><strong>资源分配</strong>：明确各专家Agent的输入参数与预期产出。</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="workflow-stage">
+                <div class="stage-number">02</div>
+                <div class="stage-title">并行执行 (Act)</div>
+                <div class="stage-content">
+                    <ul>
+                        <li><strong>异步调度</strong>：利用CompletableFuture实现专家Agent的真正并行。</li>
+                        <li><strong>专业深挖</strong>：XGBoost、ARIMA与RAG在各自领域独立运行。</li>
+                        <li><strong>性能突破</strong>：消除顺序调用瓶颈，显著缩短系统总响应时间。</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="workflow-stage">
+                <div class="stage-number">03</div>
+                <div class="stage-title">结果综合 (Reason)</div>
+                <div class="stage-content">
+                    <ul>
+                        <li><strong>多维对齐</strong>：主Agent综合各专家意见，识别潜在冲突与机会。</li>
+                        <li><strong>置信度评分</strong>：基于加权算法量化决策可靠性，辅助风险评估。</li>
+                        <li><strong>策略生成</strong>：输出包含目标客户、定价与行动计划的最终报告。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-section" style="margin-bottom: 0; padding-top: 0;">
+            <div class="efficiency-tag">
+                <div class="tag-box">效率突破 58%</div>
+                <div class="tag-desc">响应时间从 12 秒降至 5 秒，实现决策效率与质量的双重飞跃</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

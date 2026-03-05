@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #F0F2F5;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .header {
+            padding-top: 60px;
+            padding-left: 80px;
+            margin-bottom: 60px;
+        }
+        .accent-bar {
+            width: 80px;
+            height: 6px;
+            background-color: #FF4500;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            color: #003366;
+            line-height: 1.2;
+            text-transform: uppercase;
+            margin: 0;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding-left: 80px;
+            padding-right: 80px;
+        }
+        .tech-card {
+            border-top: 4px solid #003366;
+            padding-top: 30px;
+        }
+        .tech-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: #FF4500;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .tech-card p {
+            font-size: 16px;
+            color: #333333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .tech-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .tech-card li {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .tech-card li::before {
+            content: "•";
+            color: #FF4500;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: 0;
+        }
+        .footer-note {
+            margin-top: auto;
+            padding-top: 40px;
+            padding-left: 80px;
+            padding-bottom: 60px;
+            border-top: 1px solid #D1D5DB;
+            margin-left: 80px;
+            margin-right: 80px;
+        }
+        .footer-note p {
+            font-size: 14px;
+            color: #003366;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="accent-bar"></div>
+            <h2>核心技术亮点 2：<br>混合技术栈与 RAG 增强</h2>
+        </div>
+        
+        <div class="grid-container">
+            <div class="tech-card">
+                <h3>XGBoost</h3>
+                <p>处理结构化数据，提供精准的客户潜力评分与画像分析。</p>
+                <ul>
+                    <li>多维度特征工程集成</li>
+                    <li>高精度分类与回归预测</li>
+                    <li>支持大规模并发评分</li>
+                </ul>
+            </div>
+            <div class="tech-card">
+                <h3>ARIMA</h3>
+                <p>捕捉航空资产价格波动规律，提供科学的残值估值区间。</p>
+                <ul>
+                    <li>时间序列深度分析</li>
+                    <li>市场供需动态建模</li>
+                    <li>预测未来 12-24 个月趋势</li>
+                </ul>
+            </div>
+            <div class="tech-card">
+                <h3>RAG 增强</h3>
+                <p>向量检索 + GPT-4，实时整合最新市场报告，彻底消除 AI 幻觉。</p>
+                <ul>
+                    <li>pgvector 向量存储</li>
+                    <li>HNSW 毫秒级语义检索</li>
+                    <li>基于事实的结构化生成</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <p>融合 LLM、机器学习与时间序列，构建航空领域最专业的 AI 专家阵列</p>
+        </div>
+    </div>
+</body>
+</html>

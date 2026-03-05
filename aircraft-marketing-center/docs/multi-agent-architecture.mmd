@@ -1,0 +1,58 @@
+graph TB
+    subgraph "用户层"
+        User[用户请求<br/>营销决策]
+    end
+    
+    subgraph "编排层 - Chief Marketing Agent"
+        Chief[主Agent<br/>GPT-4 ReAct模式]
+        Plan[任务规划]
+        Synthesis[结果综合]
+        Confidence[置信度计算]
+    end
+    
+    subgraph "专家层 - Expert Agents"
+        Customer[客户选型Agent<br/>XGBoost评分]
+        Valuation[飞机估值Agent<br/>ARIMA预测]
+        Market[市场情报Agent<br/>RAG检索]
+    end
+    
+    subgraph "模型层 - AI Models"
+        XGBoost[XGBoost<br/>客户评分模型]
+        ARIMA[ARIMA<br/>时序预测模型]
+        RAG[RAG系统<br/>向量检索+GPT-4]
+    end
+    
+    subgraph "数据层 - Data Assets"
+        CustomerDB[(客户数据库)]
+        TransactionDB[(历史交易数据)]
+        KnowledgeBase[(知识库<br/>pgvector)]
+    end
+    
+    User --> Chief
+    Chief --> Plan
+    Plan --> Customer
+    Plan --> Valuation
+    Plan --> Market
+    
+    Customer --> XGBoost
+    Valuation --> ARIMA
+    Market --> RAG
+    
+    XGBoost --> CustomerDB
+    ARIMA --> TransactionDB
+    RAG --> KnowledgeBase
+    
+    Customer --> Synthesis
+    Valuation --> Synthesis
+    Market --> Synthesis
+    
+    Synthesis --> Confidence
+    Confidence --> User
+    
+    style Chief fill:#ff9999
+    style Customer fill:#99ccff
+    style Valuation fill:#99ccff
+    style Market fill:#99ccff
+    style XGBoost fill:#ffcc99
+    style ARIMA fill:#ffcc99
+    style RAG fill:#ffcc99

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #F0F2F5;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            overflow: hidden;
+        }
+        .left-content {
+            width: 55%;
+            padding-top: 60px;
+            padding-left: 80px;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-visual {
+            width: 45%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+        }
+        .accent-block {
+            width: 80px;
+            height: 8px;
+            background-color: #FF4500;
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            color: #003366;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        .section {
+            margin-bottom: 35px;
+        }
+        .section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            color: #FF4500;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .point-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .point-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        .point-marker {
+            width: 6px;
+            height: 6px;
+            background-color: #003366;
+            margin-right: 15px;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+        .point-text {
+            font-size: 16px;
+            color: #333333;
+            line-height: 1.5;
+            max-width: 550px;
+        }
+        .vision-box {
+            margin-top: auto;
+            padding-top: 40px;
+            /* reduced bottom padding to bring total height under 720px */
+            padding-bottom: 33px;
+        }
+        .vision-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: #003366;
+            font-weight: 700;
+            font-style: italic;
+        }
+        .right-visual img {
+            width: 480px;
+            height: 600px;
+            object-fit: contain;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-content">
+            <div class="accent-block"></div>
+            <h2>总结与展望：<br>迈向更智能的航空营销未来</h2>
+            
+            <div class="section">
+                <h3>核心竞争力总结</h3>
+                <div class="point-list">
+                    <div class="point-item">
+                        <div class="point-marker"></div>
+                        <div class="point-text"><strong>专业分工</strong>：1主+3专的 MDT 模式，实现深度领域专家协同。</div>
+                    </div>
+                    <div class="point-item">
+                        <div class="point-marker"></div>
+                        <div class="point-text"><strong>混合模型</strong>：LLM 推理与传统 ML/时序预测模型的完美融合。</div>
+                    </div>
+                    <div class="point-item">
+                        <div class="point-marker"></div>
+                        <div class="point-text"><strong>高效执行</strong>：异步并行工作流，响应速度提升 58%。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>未来演进方向</h3>
+                <div class="point-list">
+                    <div class="point-item">
+                        <div class="point-marker"></div>
+                        <div class="point-text"><strong>Agent 间通信</strong>：引入 Agent-to-Agent 机制，实现更深度的自主协同。</div>
+                    </div>
+                    <div class="point-item">
+                        <div class="point-marker"></div>
+                        <div class="point-text"><strong>强化学习优化</strong>：引入 RLHF 持续优化主 Agent 的任务编排与综合策略。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vision-box">
+                <div class="vision-text">“ 构建航空领域最专业的 AI 营销大脑 ”</div>
+            </div>
+        </div>
+        <div class="right-visual">
+            <img src="/home/ubuntu/his_etl_project/aircraft-marketing-center/docs/assets/Nwl5o3krQGVO.jpg" alt="Airline Business Plan">
+        </div>
+    </div>
+</body>
+</html>

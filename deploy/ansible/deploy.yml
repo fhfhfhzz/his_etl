@@ -1,0 +1,102 @@
+---
+# Medical ETL System - Ansible Deployment Playbook
+# Usage: ansible-playbook -i inventory/production deploy.yml
+
+- name: Deploy Medical ETL System
+  hosts: app_servers
+  become: yes
+  vars:
+    app_name: medical-etl
+    app_version: "{{ lookup('env', 'APP_VERSION') | default('1.0.0', true) }}"
+    app_user: medicaletl
+    app_home: /opt/medical-etl
+    java_home: /usr/lib/jvm/java-17-openjdk-amd64
+    
+  tasks:
+    - name: Create application user
+      user:
+        name: "{{ app_user }}"
+        system: yes
+        shell: /bin/bash
+        home: "{{ app_home }}"
+        
+    - name: Create application directories
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: '0755'
+      loop:
+        - "{{ app_home }}"
+        - "{{ app_home }}/bin"
+        - "{{ app_home }}/config"
+        - "{{ app_home }}/logs"
+        - "{{ app_home }}/data"
+        
+    - name: Upload application JAR
+      copy:
+        src: "../../target/{{ app_name }}-{{ app_version }}.jar"
+        dest: "{{ app_home }}/bin/{{ app_name }}.jar"
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: '0755'
+        
+    - name: Upload application configuration
+      template:
+        src: templates/application.yml.j2
+        dest: "{{ app_home }}/config/application.yml"
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: '0600'
+        
+    - name: Upload systemd service file
+      template:
+        src: templates/medical-etl.service.j2
+        dest: /etc/systemd/system/medical-etl.service
+        mode: '0644'
+      notify: reload systemd
+        
+    - name: Enable and start application service
+      systemd:
+        name: medical-etl
+        enabled: yes
+        state: started
+        daemon_reload: yes
+        
+    - name: Wait for application to be ready
+      uri:
+        url: "http://localhost:8080/api/etl/health"
+        status_code: 200
+      register: result
+      until: result.status == 200
+      retries: 30
+      delay: 10
+      
+  handlers:
+    - name: reload systemd
+      systemd:
+        daemon_reload: yes
+
+- name: Configure Nginx Load Balancer
+  hosts: lb_servers
+  become: yes
+  tasks:
+    - name: Upload Nginx configuration
+      template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/medical-etl
+      notify: reload nginx
+      
+    - name: Enable site
+      file:
+        src: /etc/nginx/sites-available/medical-etl
+        dest: /etc/nginx/sites-enabled/medical-etl
+        state: link
+      notify: reload nginx
+      
+  handlers:
+    - name: reload nginx
+      service:
+        name: nginx
+        state: reloaded

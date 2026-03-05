@@ -1,0 +1,179 @@
+spring:
+  application:
+    name: medical-his-etl-system
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/medical_etl
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+  
+  # Redis Configuration
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: 0
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 10
+        min-idle: 5
+        max-wait: 2000ms
+  
+  # Kafka Configuration
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: medical-etl-consumer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+    listener:
+      ack-mode: manual
+
+# Medical ETL Configuration
+medical:
+  etl:
+    # Extract Configuration
+    extract:
+      flink:
+        checkpoint-interval: 60000
+        checkpoint-timeout: 600000
+        max-concurrent-checkpoints: 1
+      cdc:
+        database-list: his_db
+        table-list: patient,diagnosis,treatment,prescription
+        snapshot-mode: initial
+      fhir:
+        server-url: ${FHIR_SERVER_URL:http://localhost:8080/fhir}
+        connection-timeout: 30000
+        socket-timeout: 60000
+    
+    # Transform Configuration
+    transform:
+      deidentification:
+        enabled: true
+        standard: YD/T 6184-2024
+        hash-algorithm: SHA-256
+        salt: ${DEIDENTIFICATION_SALT:default-salt-change-in-production}
+      icd10:
+        dictionary-path: /data/icd10/dictionary.json
+        fuzzy-match-threshold: 0.85
+      chunking:
+        strategy: semantic
+        max-chunk-size: 512
+        overlap: 50
+      embedding:
+        model: text-embedding-ada-002
+        dimension: 768
+        batch-size: 100
+    
+    # Load Configuration
+    load:
+      pgvector:
+        index-type: ivfflat
+        lists: 100
+        distance-metric: cosine
+      neo4j:
+        uri: ${NEO4J_URI:bolt://localhost:7687}
+        username: ${NEO4J_USERNAME:neo4j}
+        password: ${NEO4J_PASSWORD:password}
+      batch-size: 1000
+      retry-attempts: 3
+      retry-delay: 1000
+
+# AI Agent Configuration
+ai:
+  agent:
+    langchain4j:
+      openai:
+        api-key: ${OPENAI_API_KEY}
+        model-name: gpt-4
+        temperature: 0.7
+        max-tokens: 2000
+        timeout: 60000
+    tools:
+      patient-data:
+        enabled: true
+        cache-ttl: 300
+      knowledge-base:
+        enabled: true
+        max-results: 10
+      entity-relations:
+        enabled: true
+        max-depth: 3
+    safety:
+      input-validation: true
+      output-validation: true
+      max-iterations: 10
+      timeout: 300000
+
+# Monitoring Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  health:
+    redis:
+      enabled: true
+    db:
+      enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.medical.ai: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: WARN
+    org.apache.flink: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/medical-etl.log
+    max-size: 100MB
+    max-history: 30
+
+# Server Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+  error:
+    include-message: always
+    include-stacktrace: on_param

@@ -1,0 +1,39 @@
+sequenceDiagram
+    participant User as 用户
+    participant Chief as Chief Marketing Agent<br/>(主Agent)
+    participant Customer as Customer Selection Agent<br/>(客户选型专家)
+    participant Valuation as Aircraft Valuation Agent<br/>(飞机估值专家)
+    participant Market as Market Intelligence Agent<br/>(市场情报专家)
+    participant XGB as XGBoost模型
+    participant ARIMA as ARIMA模型
+    participant RAG as RAG系统
+
+    User->>Chief: 营销决策请求<br/>(Boeing 737-800, Asia-Pacific)
+    
+    Note over Chief: 阶段1: 任务理解与规划
+    Chief->>Chief: 使用GPT-4生成执行计划
+    
+    Note over Chief,Market: 阶段2: 并行调用专家Agent
+    
+    par 并行执行
+        Chief->>Customer: 分析潜在客户
+        Customer->>XGB: 客户评分模型
+        XGB-->>Customer: 评分结果
+        Customer-->>Chief: Top-3客户 + 评分
+    and
+        Chief->>Valuation: 评估飞机价值
+        Valuation->>ARIMA: 时序预测模型
+        ARIMA-->>Valuation: 价格预测
+        Valuation-->>Chief: 估值区间
+    and
+        Chief->>Market: 分析市场情报
+        Market->>RAG: 向量检索Top-5文档
+        RAG-->>Market: 相关文档
+        Market->>Market: GPT-4生成分析
+        Market-->>Chief: 市场趋势 + 洞察
+    end
+    
+    Note over Chief: 阶段3: 综合所有专家意见
+    Chief->>Chief: 使用GPT-4综合推理<br/>计算置信度分数
+    
+    Chief->>User: 综合营销策略报告<br/>(目标客户 + 定价 + 行动计划)

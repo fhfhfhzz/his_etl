@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background-color: #F0F2F5;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .header {
+            padding-top: 60px;
+            padding-left: 80px;
+            margin-bottom: 60px;
+        }
+        .accent-bar {
+            width: 80px;
+            height: 6px;
+            background-color: #FF4500;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            color: #003366;
+            text-transform: uppercase;
+            margin: 0;
+        }
+        .main-content {
+            display: flex;
+            padding-left: 80px;
+            padding-right: 80px;
+            gap: 60px;
+        }
+        .column {
+            flex: 1;
+        }
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: #003366;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 10px;
+        }
+        .feature-item {
+            margin-bottom: 30px;
+        }
+        .feature-item h4 {
+            font-size: 20px;
+            color: #333333;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .feature-item p {
+            font-size: 16px;
+            color: #666666;
+            line-height: 1.6;
+        }
+        .highlight-box {
+            background-color: #FFFFFF;
+            padding-top: 20px;
+            padding-left: 25px;
+            padding-right: 25px;
+            margin-top: 20px;
+            border-left: 4px solid #FF4500;
+        }
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #003366;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .stat-card {
+            background-color: #003366;
+            padding-top: 15px;
+            padding-left: 20px;
+            color: #FFFFFF;
+        }
+        .stat-card .val {
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .stat-card .label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="accent-bar"></div>
+            <h2>核心技术亮点 3：异步并行与置信度机制</h2>
+        </div>
+        
+        <div class="main-content">
+            <!-- Left Column: Async Parallel -->
+            <div class="column">
+                <div class="section-title">异步并行执行 (Async Parallel)</div>
+                <div class="feature-item">
+                    <h4>CompletableFuture 编排</h4>
+                    <p>利用 Java 8+ 的异步编程模型，实现三个专家 Agent 的真正并行化执行，消除顺序调用的等待瓶颈。</p>
+                </div>
+                <div class="feature-item">
+                    <h4>自定义线程池优化</h4>
+                    <p>针对 Agent 任务特性（IO 密集型与计算密集型混合）定制线程调度策略，确保系统高吞吐量。</p>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="val">12s → 5s</div>
+                        <div class="label">响应时间缩短</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="val">58%</div>
+                        <div class="label">效率提升</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Confidence Mechanism -->
+            <div class="column">
+                <div class="section-title">加权置信度评分 (Confidence)</div>
+                <div class="feature-item">
+                    <h4>多维度风险量化</h4>
+                    <p>综合各专家 Agent 的输出置信度，通过加权算法生成最终决策的可靠性指标。</p>
+                </div>
+                <div class="highlight-box">
+                    <div class="code-font">
+                        Score = (Customer * 0.4) + <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Valuation * 0.3) + <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Market * 0.3)
+                    </div>
+                </div>
+                <div class="feature-item" style="margin-top: 30px;">
+                    <h4>自动重试与人工介入</h4>
+                    <p>当综合置信度低于阈值（如 0.6）时，系统自动触发重试补偿机制或标记为“需人工审核”。</p>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-card" style="background-color: #FF4500;">
+                        <div class="val">0.87</div>
+                        <div class="label">平均综合置信度</div>
+                    </div>
+                    <div class="stat-card" style="background-color: #333333;">
+                        <div class="val">98%</div>
+                        <div class="label">决策一致性</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

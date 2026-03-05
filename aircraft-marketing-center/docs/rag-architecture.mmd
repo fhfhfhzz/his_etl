@@ -1,0 +1,33 @@
+graph TB
+    subgraph "阶段1: 文档摄入与向量化"
+        A[原始文档<br/>PDF/Word/HTML/JSON] --> B[文档解析]
+        B --> C[文本分块<br/>512字符/块<br/>50字符重叠]
+        C --> D[OpenAI Embedding API<br/>text-embedding-ada-002<br/>1536维向量]
+        D --> E[(PostgreSQL + pgvector<br/>向量存储)]
+        E --> F[HNSW索引<br/>加速检索]
+    end
+    
+    subgraph "阶段2: 查询与检索"
+        G[用户查询<br/>Market analysis for<br/>Boeing 737 in Asia] --> H[查询向量化<br/>OpenAI Embedding]
+        H --> I[余弦相似度检索<br/>1 - embedding ltgt=gt query]
+        I --> J[Top-K相似文档<br/>K=5]
+        J --> K[相似度排序<br/>0.89, 0.85, 0.82...]
+    end
+    
+    subgraph "阶段3: 上下文构建与生成"
+        K --> L[上下文构建<br/>整合检索文档]
+        L --> M[Prompt工程<br/>角色+任务+上下文]
+        M --> N[GPT-4生成<br/>基于上下文分析]
+        N --> O[结构化输出<br/>趋势/洞察/机会/风险]
+    end
+    
+    F -.检索.-> I
+    
+    style A fill:#e1f5ff
+    style D fill:#fff3cd
+    style E fill:#d4edda
+    style F fill:#d4edda
+    style H fill:#fff3cd
+    style I fill:#f8d7da
+    style N fill:#fff3cd
+    style O fill:#d4edda
